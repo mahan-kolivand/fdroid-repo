@@ -1,56 +1,131 @@
-<!-- auto-generated - fdroid index updates will overwrite this file -->
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-  <head>
-    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-    <meta content="width=device-width; initial-scale=1.0; minimum-scale=0.5; maximum-scale=2.0; user-scalable=1;" name="viewport">
-    <title>
-   My First F-Droid Repo Demo
-    </title>
-    <base href="index.html">
-    <link href="index.css" rel="stylesheet" type="text/css">
-    <link href="icons/icon.png" rel="icon" type="image/png">
-    <link href="icons/icon.png" rel="shortcut icon" type="image/png">
-    <meta content="My First F-Droid Repo Demo" property="og:site_name">
-    <meta content="My First F-Droid Repo Demo" property="og:title">
-    <meta content property="og:determiner">
-    <meta content="This is a repository of apps to be used with F-Droid. Applications in this repository are either official binaries built by the original application developers, or are binaries built from source by the admin of f-droid.org using the tools on https://gitlab.com/fdroid." property="og:description">
-    <meta content="index,nofollow" name="robots">
-  </head>
-  <body>
-    <h2>
-      My First F-Droid Repo Demo
-    </h2>
-    <div id="intro">
-      <p style="margin-bottom:.2em;">
-        <span style="float:right;width:100px;margin-left:.5em;">
-          <a href="index.png" title="QR: test">
-            <img alt="QR: test" src="index.png" width="100">
-          </a>
-        </span>
-        This is a repository of apps to be used with F-Droid. Applications in this repository are either official binaries built by the original application developers, or are binaries built from source by the admin of f-droid.org using the tools on https://gitlab.com/fdroid.
-        <br>
-        <br>
-        Currently it serves
-        <kbd>
-          1
-        </kbd>
-        apps. To add it to your F-Droid app, scan the QR code (click it to enlarge) or use this link:
-      </p>
-      <p class="center" style="margin-top:.5em">
-        <a href="https://fdroid.link/#https://MyFirstFDroidRepo.org/fdroid/repo?fingerprint=4204AA959D70DE3970AA6A0BD588958C7798AF269F99B7159F05419C0EBC7F63">
-          <code style="color:#000000;font-weight:bold;">
-            https://MyFirstFDroidRepo.org/fdroid/repo
-          </code>
-        </a>
-      </p>
-      <p>
-        If you would like to manually verify the fingerprint (SHA-256) of the repository signing key, here it is:
-        <br>
-        <blockcode style="color:#000000;font-weight:bold;">
-          42 04 AA 95 9D 70 DE 39 70 AA 6A 0B D5 88 95 8C 77 98 AF 26 9F 99 B7 15 9F 05 41 9C 0E BC 7F 63
-        </blockcode>
-      </p>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مخزن اختصاصی F-Droid</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f0c1d;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.12);
+      --primary: #4A268F;
+      --primary-hover: #6234ba;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #261447, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 520px;
+      width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 10px; }
+    p.desc { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 24px; }
+    .qr-box {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 16px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+    .url-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      direction: ltr;
+      word-break: break-all;
+      color: #d8b4fe;
+      margin-bottom: 18px;
+    }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      flex: 1;
+      min-width: 160px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
+    .fp {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .fp code {
+      display: block;
+      direction: ltr;
+      font-family: monospace;
+      margin-top: 6px;
+      color: #c4b5fd;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>مخزن اختصاصی F-Droid</h1>
+    <p class="desc">برای دریافت و به‌روزرسانی خودکار اپلیکیشن‌ها، QR Code زیر را در برنامه F-Droid اسکن کنید یا لینک مخزن را کپی نمایید.</p>
+    
+    <div class="qr-box"><div id="qrcode"></div></div>
+    
+    <div class="url-box" id="repoUrl">https://mwoef.github.io/fdroid-repo/repo</div>
+    
+    <div class="actions">
+      <a class="btn btn-primary" href="https://mwoef.github.io/fdroid-repo/repo?fingerprint=4204AA959D70DE3970AA6A0BD588958C7798AF269F99B7159F05419C0EBC7F63">افزودن مستقیم به F-Droid</a>
+      <button class="btn btn-outline" onclick="copyRepo()">کپی لینک مخزن</button>
     </div>
-  </body>
+
+    <div class="fp">
+      اثر انگشت امنیتی (SHA-256 Fingerprint):
+      <code>42 04 AA 95 9D 70 DE 39 70 AA 6A 0B D5 88 95 8C 77 98 AF 26 9F 99 B7 15 9F 05 41 9C 0E BC 7F 63</code>
+    </div>
+  </div>
+
+  <script>
+    const url = "https://mwoef.github.io/fdroid-repo/repo?fingerprint=4204AA959D70DE3970AA6A0BD588958C7798AF269F99B7159F05419C0EBC7F63";
+    new QRCode(document.getElementById("qrcode"), { text: url, width: 170, height: 170 });
+
+    function copyRepo() {
+      navigator.clipboard.writeText("https://mwoef.github.io/fdroid-repo/repo");
+      const btn = document.querySelector(".btn-outline");
+      btn.innerText = "کپی شد!";
+      setTimeout(() => btn.innerText = "کپی لینک مخزن", 2000);
+    }
+  </script>
+</body>
 </html>
