@@ -1,0 +1,153 @@
+{
+  "METADATA_VERSION": 20002,
+  "allow_disabled_algorithms": false,
+  "MahsaNG_19_universal.apk": {
+    "hash": "a0048ca5b67181f0141dd65d8d91d41d3928b4ad0653b168dedda8b6acca0087",
+    "hashType": "sha256",
+    "uses-permission": [
+      [
+        "android.permission.QUERY_ALL_PACKAGES",
+        null
+      ],
+      [
+        "android.permission.ACCESS_NETWORK_STATE",
+        null
+      ],
+      [
+        "android.permission.CHANGE_NETWORK_STATE",
+        null
+      ],
+      [
+        "android.permission.INTERNET",
+        null
+      ],
+      [
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        null
+      ],
+      [
+        "android.permission.CAMERA",
+        null
+      ],
+      [
+        "android.permission.FOREGROUND_SERVICE",
+        null
+      ],
+      [
+        "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+        null
+      ],
+      [
+        "android.permission.POST_NOTIFICATIONS",
+        null
+      ],
+      [
+        "android.permission.WAKE_LOCK",
+        null
+      ],
+      [
+        "com.google.android.c2dm.permission.RECEIVE",
+        null
+      ],
+      [
+        "com.MahsaNet.MahsaNG.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        null
+      ]
+    ],
+    "uses-permission-sdk-23": [],
+    "features": [],
+    "icons_src": {},
+    "icons": {},
+    "antiFeatures": {},
+    "packageName": "com.MahsaNet.MahsaNG",
+    "versionCode": 2350,
+    "name": "MahsaNG",
+    "versionName": "19",
+    "minSdkVersion": 21,
+    "targetSdkVersion": 36,
+    "nativecode": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "sig": "c42276f595f4b8297b1e24f029e87c82",
+    "signer": "e2c23265d7b81c0a331b954902ff6a6c835bf1117ee61292c3b69f4a7c246b73",
+    "size": 185236414,
+    "apkName": "MahsaNG_19_universal.apk",
+    "added": 1796751862.535268
+  },
+  "MahsaNG_19_arm64-v8a.apk": {
+    "hash": "7cdb800e47161d355ff0302b8c2e967e31d53691bff17e02437f50d35617d4ef",
+    "hashType": "sha256",
+    "uses-permission": [
+      [
+        "android.permission.QUERY_ALL_PACKAGES",
+        null
+      ],
+      [
+        "android.permission.ACCESS_NETWORK_STATE",
+        null
+      ],
+      [
+        "android.permission.CHANGE_NETWORK_STATE",
+        null
+      ],
+      [
+        "android.permission.INTERNET",
+        null
+      ],
+      [
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        null
+      ],
+      [
+        "android.permission.CAMERA",
+        null
+      ],
+      [
+        "android.permission.FOREGROUND_SERVICE",
+        null
+      ],
+      [
+        "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+        null
+      ],
+      [
+        "android.permission.POST_NOTIFICATIONS",
+        null
+      ],
+      [
+        "android.permission.WAKE_LOCK",
+        null
+      ],
+      [
+        "com.google.android.c2dm.permission.RECEIVE",
+        null
+      ],
+      [
+        "com.MahsaNet.MahsaNG.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+        null
+      ]
+    ],
+    "uses-permission-sdk-23": [],
+    "features": [],
+    "icons_src": {},
+    "icons": {},
+    "antiFeatures": {},
+    "packageName": "com.MahsaNet.MahsaNG",
+    "versionCode": 2320,
+    "name": "MahsaNG",
+    "versionName": "19",
+    "minSdkVersion": 21,
+    "targetSdkVersion": 36,
+    "nativecode": [
+      "arm64-v8a"
+    ],
+    "sig": "c42276f595f4b8297b1e24f029e87c82",
+    "signer": "e2c23265d7b81c0a331b954902ff6a6c835bf1117ee61292c3b69f4a7c246b73",
+    "size": 66816307,
+    "apkName": "MahsaNG_19_arm64-v8a.apk",
+    "added": 1796753013.067804
+  }
+}
