@@ -2,28 +2,32 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>مخزن اختصاصی اپلیکیشن‌ها | F-Droid Store</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg: #0b0816;
-      --surface: rgba(255, 255, 255, 0.04);
+      --surface: rgba(255, 255, 255, 0.045);
       --surface-hover: rgba(255, 255, 255, 0.08);
       --border: rgba(255, 255, 255, 0.1);
       --primary: #4A268F;
       --primary-light: #7c4dff;
-      --accent: #a855f7;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -32,10 +36,11 @@
       background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 60px;
+      padding: 20px 14px 60px;
     }
 
     .wrapper {
+      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
     }
@@ -46,33 +51,38 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 32px;
+      border-radius: 26px;
+      padding: 28px;
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 32px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px;
       align-items: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      margin-bottom: 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 26px;
+    }
+
+    .hero-content {
+      min-width: 0;
     }
 
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(124, 77, 255, 0.15);
+      gap: 6px;
+      background: rgba(124, 77, 255, 0.16);
       border: 1px solid rgba(124, 77, 255, 0.35);
       color: #d8b4fe;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
-      font-size: 1.9rem;
+      font-size: clamp(1.35rem, 4vw, 1.9rem);
       font-weight: 800;
+      line-height: 1.4;
       margin-bottom: 10px;
       background: linear-gradient(135deg, #ffffff 30%, #c4b5fd 100%);
       -webkit-background-clip: text;
@@ -81,46 +91,49 @@
 
     .hero p {
       color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.8;
-      margin-bottom: 20px;
-      max-width: 620px;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      margin-bottom: 18px;
     }
 
     .repo-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: rgba(0, 0, 0, 0.4);
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.45);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
-      max-width: 620px;
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      width: 100%;
+      min-width: 0;
     }
 
     .repo-bar code {
       direction: ltr;
+      text-align: left;
       font-family: monospace;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: #e9d5ff;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      flex: 1;
+      min-width: 0;
     }
 
     .hero-actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .btn {
-      padding: 11px 20px;
-      border-radius: 12px;
+      padding: 11px 18px;
+      border-radius: 13px;
       border: none;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
@@ -129,6 +142,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      white-space: nowrap;
     }
 
     .btn-primary {
@@ -139,62 +153,85 @@
 
     .btn-primary:hover {
       transform: translateY(-1px);
-      box-shadow: 0 12px 26px rgba(124, 77, 255, 0.55);
+      box-shadow: 0 12px 24px rgba(124, 77, 255, 0.55);
     }
 
     .btn-glass {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border);
       color: var(--text);
     }
 
     .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.13);
     }
 
     .btn-sm {
       padding: 7px 12px;
-      font-size: 0.8rem;
-      border-radius: 9px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+      flex-shrink: 0;
     }
 
     .qr-panel {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 16px;
+      padding: 14px;
       text-align: center;
     }
 
     .qr-frame {
       background: #ffffff;
-      padding: 12px;
+      padding: 10px;
       border-radius: 14px;
       display: inline-block;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+    }
+
+    .qr-frame img, .qr-frame canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
     }
 
     .qr-caption {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .fp-details {
+      margin-top: 14px;
+    }
+
+    .fp-details summary {
       font-size: 0.78rem;
-      color: var(--muted);
+      color: #c4b5fd;
+      cursor: pointer;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .fp-box {
-      margin-top: 16px;
-      font-size: 0.75rem;
-      color: var(--muted);
+    .fp-details summary::-webkit-details-marker {
+      display: none;
     }
 
-    .fp-box span {
-      display: inline-block;
+    .fp-code {
+      display: block;
       direction: ltr;
+      text-align: left;
       font-family: monospace;
+      font-size: 0.72rem;
       color: #a78bfa;
-      background: rgba(0, 0, 0, 0.3);
-      padding: 4px 8px;
-      border-radius: 6px;
-      margin-top: 4px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-top: 8px;
       word-break: break-all;
+      line-height: 1.5;
     }
 
     /* Controls & Search */
@@ -202,32 +239,30 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .stats {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .count-pill {
       background: var(--primary);
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       padding: 3px 10px;
       border-radius: 999px;
     }
 
     .search-box {
-      position: relative;
-      flex: 1;
+      width: 100%;
       max-width: 380px;
-      min-width: 240px;
     }
 
     .search-box input {
@@ -235,23 +270,23 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 16px;
+      padding: 12px 15px;
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
       transition: 0.2s;
     }
 
     .search-box input:focus {
       border-color: var(--primary-light);
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     /* Apps Grid */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
     }
 
     .app-card {
@@ -260,15 +295,16 @@
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .app-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: rgba(168, 85, 247, 0.45);
       background: var(--surface-hover);
     }
@@ -276,13 +312,14 @@
     .app-header {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 12px;
+      min-width: 0;
     }
 
     .app-icon {
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
       border-radius: 14px;
       background: rgba(74, 38, 143, 0.35);
       border: 1px solid var(--border);
@@ -292,16 +329,17 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       color: #d8b4fe;
     }
 
     .app-title-wrap {
-      overflow: hidden;
+      flex: 1;
+      min-width: 0;
     }
 
     .app-name {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       color: #fff;
       white-space: nowrap;
@@ -310,13 +348,16 @@
     }
 
     .app-author {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #c4b5fd;
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .app-pkg {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
       font-family: monospace;
       direction: ltr;
@@ -327,64 +368,128 @@
     }
 
     .app-desc {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: #cbd5e1;
       line-height: 1.65;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      word-break: break-word;
     }
 
     .app-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.07);
-      gap: 10px;
+      gap: 8px;
     }
 
     .meta-tags {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .tag {
-      background: rgba(0, 0, 0, 0.35);
+      background: rgba(0, 0, 0, 0.38);
       border: 1px solid var(--border);
       padding: 4px 8px;
       border-radius: 8px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
       direction: ltr;
+      white-space: nowrap;
     }
 
     .loader {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 40px;
+      padding: 40px 16px;
       color: var(--muted);
+      font-size: 0.9rem;
     }
 
+    /* Mobile Responsive Overrides */
     @media (max-width: 768px) {
+      body {
+        padding: 14px 12px 48px;
+      }
+
       .hero {
         grid-template-columns: 1fr;
-        text-align: center;
-        padding: 24px 18px;
+        padding: 20px 16px;
+        border-radius: 22px;
+        gap: 18px;
+        margin-bottom: 20px;
       }
-      .repo-bar {
-        margin-left: auto;
-        margin-right: auto;
+
+      .hero p {
+        font-size: 0.84rem;
+        margin-bottom: 14px;
       }
+
       .hero-actions {
-        justify-content: center;
+        flex-direction: column;
+        width: 100%;
       }
+
+      .hero-actions .btn {
+        width: 100%;
+        padding: 12px;
+      }
+
       .qr-panel {
-        max-width: 240px;
-        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        padding: 12px;
+        text-align: right;
+      }
+
+      .qr-frame {
+        margin-bottom: 0;
+        padding: 8px;
+        flex-shrink: 0;
+      }
+
+      .qr-frame img, .qr-frame canvas {
+        width: 96px !important;
+        height: 96px !important;
+      }
+
+      .qr-caption {
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .stats {
+        justify-content: space-between;
+      }
+
+      .search-box {
+        max-width: 100%;
+      }
+
+      .apps-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .app-card {
+        padding: 16px;
+        border-radius: 18px;
       }
     }
   </style>
@@ -393,11 +498,11 @@
   <div class="wrapper">
     <!-- Hero Header -->
     <section class="hero">
-      <div>
+      <div class="hero-content">
         <div class="hero-badge">مخزن رسمی و خودکار F-Droid</div>
         <h1>مرجع اپلیکیشن‌های VPN و ابزارهای کاربردی</h1>
         <p>
-          برای دریافت خودکار آپدیت‌ها در گوشی، مخزن را از طریق دکمه زیر یا اسکن QR Code به اپلیکیشن <strong>F-Droid</strong> یا <strong>Droid-ify</strong> اضافه کنید، یا فایل نصبی (APK) هر برنامه را مستقیماً دانلود نمایید.
+          مخزن را به اپلیکیشن <strong>F-Droid</strong> یا <strong>Droid-ify</strong> اضافه کنید تا آپدیت‌ها را خودکار دریافت نمایید، یا فایل نصبی هر برنامه را مستقیم دانلود کنید.
         </p>
 
         <div class="repo-bar">
@@ -414,15 +519,18 @@
           </a>
         </div>
 
-        <div class="fp-box">
-          اثر انگشت امنیتی (SHA-256):
-          <span>42 04 AA 95 9D 70 DE 39 70 AA 6A 0B D5 88 95 8C 77 98 AF 26 9F 99 B7 15 9F 05 41 9C 0E BC 7F 63</span>
-        </div>
+        <details class="fp-details">
+          <summary>نمایش اثر انگشت امنیتی (SHA-256) ▾</summary>
+          <span class="fp-code">42 04 AA 95 9D 70 DE 39 70 AA 6A 0B D5 88 95 8C 77 98 AF 26 9F 99 B7 15 9F 05 41 9C 0E BC 7F 63</span>
+        </details>
       </div>
 
       <div class="qr-panel">
         <div class="qr-frame"><div id="qrcode"></div></div>
-        <div class="qr-caption">اسکن با دوربین یا برنامه F-Droid</div>
+        <div class="qr-caption">
+          <strong>اسکن QR Code</strong><br />
+          برای افزودن سریع مخزن با دوربین یا برنامه F-Droid
+        </div>
       </div>
     </section>
 
@@ -450,8 +558,8 @@
 
     new QRCode(document.getElementById("qrcode"), {
       text: FULL_REPO_URI,
-      width: 155,
-      height: 155,
+      width: 145,
+      height: 145,
       colorDark: "#0f0c1d",
       colorLight: "#ffffff"
     });
@@ -488,7 +596,6 @@
           const meta = pkgData.metadata || {};
           const versions = pkgData.versions || {};
           const versionList = Object.values(versions);
-          // انتخاب جدیدترین نسخه بر اساس versionCode
           versionList.sort((a, b) => (b.manifest?.versionCode || 0) - (a.manifest?.versionCode || 0));
           const latest = versionList[0] || {};
 
