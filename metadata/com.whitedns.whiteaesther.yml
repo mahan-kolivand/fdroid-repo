@@ -1,9 +1,8 @@
-AuthorName: ''
 Categories:
-- my-fdroid-repo
-CurrentVersionCode: 2147483647
-IssueTracker: ''
+  - Internet
+AuthorName: WhiteDNS Team
 Name: WhiteAesther
-SourceCode: ''
-Summary: ''
-WebSite: ''
+Summary: ابزار تانلینگ و عبور از فیلترینگ
+Description: |
+  نسخه موبایل WhiteAesther برای اتصال پایدار در شرایط اختلال شبکه.
+  سازنده: تیم WhiteDNS

@@ -1,9 +1,9 @@
-AuthorName: ''
 Categories:
-- my-fdroid-repo
-CurrentVersionCode: 2147483647
-IssueTracker: ''
+  - Internet
+AuthorName: Hiddify Team
+WebSite: https://hiddify.com
 Name: Hiddify
-SourceCode: ''
-Summary: ''
-WebSite: ''
+Summary: کلاینت هوشمند و چندپروتکلی با رابط کاربری ساده
+Description: |
+  پشتیبانی کامل از پروتکل‌های Reality، VLESS، VMess، Trojan، Hysteria2 و TUIC با قابلیت انتخاب خودکار سریع‌ترین سرور.
+  سازنده: تیم هیدیفای (Hiddify)

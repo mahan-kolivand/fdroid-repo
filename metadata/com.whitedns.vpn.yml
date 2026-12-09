@@ -1,9 +1,8 @@
-AuthorName: ''
 Categories:
-- my-fdroid-repo
-CurrentVersionCode: 2147483647
-IssueTracker: ''
+  - Internet
+AuthorName: WhiteDNS Team
 Name: WhiteVPN
-SourceCode: ''
-Summary: ''
-WebSite: ''
+Summary: ابزار اتصال امن و سریع
+Description: |
+  اپلیکیشن اختصاصی WhiteVPN برای دسترسی پایدار به اینترنت آزاد.
+  سازنده: تیم WhiteDNS

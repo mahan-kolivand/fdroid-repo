@@ -1,9 +1,8 @@
-AuthorName: ''
 Categories:
-- my-fdroid-repo
-CurrentVersionCode: 2147483647
-IssueTracker: ''
+  - Internet
+AuthorName: MahsaNet Team
 Name: MahsaNG
-SourceCode: ''
-Summary: ''
-WebSite: ''
+Summary: کلاینت اختصاصی و بهینه‌شده برای عبور از محدودیت‌ها
+Description: |
+  نسخه بهینه‌شده مبتنی بر هسته Xray با پشتیبانی از کانفیگ‌های اختصاصی و اهدایی.
+  سازنده: تیم مهسانت (MahsaNet)

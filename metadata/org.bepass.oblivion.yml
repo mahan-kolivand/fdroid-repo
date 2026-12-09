@@ -1,9 +1,9 @@
-AuthorName: ''
 Categories:
-- my-fdroid-repo
-CurrentVersionCode: 2147483647
-IssueTracker: ''
+  - Internet
+AuthorName: Bepass Organization
+WebSite: https://github.com/bepass-org/oblivion
 Name: Oblivion
-SourceCode: ''
-Summary: ''
-WebSite: ''
+Summary: کلاینت بهینه‌شده مبتنی بر فناوری Warp کلودفلر
+Description: |
+  اتصال سریع و بدون نیاز به تنظیمات پیچیده با استفاده از فناوری Clean IP و Warp.
+  سازنده: سازمان Bepass

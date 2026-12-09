@@ -1,9 +1,10 @@
-AuthorName: ''
 Categories:
-- my-fdroid-repo
-CurrentVersionCode: 2147483647
-IssueTracker: ''
+  - Internet
+AuthorName: 2dust (GitHub Open-Source)
+WebSite: https://github.com/2dust/v2rayNG
+SourceCode: https://github.com/2dust/v2rayNG
 Name: v2rayNG
-SourceCode: ''
-Summary: ''
-WebSite: ''
+Summary: کلاینت قدرتمند اتصال به سرورهای V2Ray و Xray
+Description: |
+  اپلیکیشن v2rayNG یکی از محبوب‌ترین کلاینت‌های متن‌باز برای اتصال به پروتکل‌های VLESS، VMess، Trojan و Shadowsocks است.
+  سازنده: توسعه‌دهنده متن‌باز 2dust
