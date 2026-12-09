@@ -587,7 +587,7 @@
     async function loadRepoIndex() {
       const grid = document.getElementById("appsGrid");
       try {
-        const res = await fetch(`./repo/index-v2.json?t=${Date.now()}`);
+        const res = await fetch(`./repo/index-v2.json?v=28&t=${Date.now()}`);
         if (!res.ok) throw new Error("خطا در دریافت فایل ایندکس");
         const data = await res.json();
         const packages = data.packages || {};
