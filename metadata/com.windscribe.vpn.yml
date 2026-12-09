@@ -1,9 +1,10 @@
-AuthorName: ''
 Categories:
-- my-fdroid-repo
-CurrentVersionCode: 2147483647
-IssueTracker: ''
+  - Internet
+AuthorName: Windscribe Limited
+WebSite: https://windscribe.com
+SourceCode: https://github.com/Windscribe/Android-App
 Name: Windscribe
-SourceCode: ''
-Summary: ''
-WebSite: ''
+Summary: کلاینت رسمی ویندسکرایب با مسدودکننده تبلیغات و ردیاب‌ها
+Description: |
+  پشتیبانی از پروتکل‌های WireGuard، OpenVPN، IKEv2 و پروتکل اختصاصی WStunnel برای عبور از محدودیت‌های شدید.
+  سازنده: شرکت Windscribe Limited
