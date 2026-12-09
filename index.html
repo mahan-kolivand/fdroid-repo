@@ -3,129 +3,573 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مخزن اختصاصی F-Droid</title>
+  <title>مخزن اختصاصی اپلیکیشن‌ها | F-Droid Store</title>
   <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --bg: #0f0c1d;
-      --card: rgba(255, 255, 255, 0.06);
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #0b0816;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.1);
       --primary: #4A268F;
-      --primary-hover: #6234ba;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --primary-light: #7c4dff;
+      --accent: #a855f7;
+      --text: #f8fafc;
+      --muted: #94a3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    }
+
     body {
-      background: radial-gradient(circle at top right, #261447, var(--bg) 60%);
+      background: radial-gradient(circle at 15% 10%, #24124d 0%, var(--bg) 45%),
+                  radial-gradient(circle at 85% 90%, #1d103d 0%, var(--bg) 50%);
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+
+    .wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-bottom: 32px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(124, 77, 255, 0.15);
+      border: 1px solid rgba(124, 77, 255, 0.35);
+      color: #d8b4fe;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #ffffff 30%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      max-width: 620px;
+    }
+
+    .repo-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .container {
-      max-width: 520px;
-      width: 100%;
-      background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.4);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      max-width: 620px;
     }
-    h1 { font-size: 1.6rem; margin-bottom: 10px; }
-    p.desc { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 24px; }
-    .qr-box {
-      background: #ffffff;
-      padding: 14px;
-      border-radius: 16px;
-      display: inline-block;
-      margin-bottom: 24px;
-    }
-    .url-box {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+
+    .repo-bar code {
+      direction: ltr;
       font-family: monospace;
       font-size: 0.85rem;
-      direction: ltr;
-      word-break: break-all;
-      color: #d8b4fe;
-      margin-bottom: 18px;
+      color: #e9d5ff;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .btn {
-      flex: 1;
-      min-width: 160px;
-      padding: 12px 18px;
+      padding: 11px 20px;
       border-radius: 12px;
       border: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: 0.2s;
+      transition: all 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
-    .fp {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(74, 38, 143, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(124, 77, 255, 0.55);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    .qr-panel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 14px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .qr-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .fp-box {
+      margin-top: 16px;
       font-size: 0.75rem;
       color: var(--muted);
     }
-    .fp code {
-      display: block;
+
+    .fp-box span {
+      display: inline-block;
       direction: ltr;
       font-family: monospace;
-      margin-top: 6px;
-      color: #c4b5fd;
+      color: #a78bfa;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-top: 4px;
       word-break: break-all;
+    }
+
+    /* Controls & Search */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .stats {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .count-pill {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 380px;
+      min-width: 240px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary-light);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    /* Apps Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(168, 85, 247, 0.45);
+      background: var(--surface-hover);
+    }
+
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(74, 38, 143, 0.35);
+      border: 1px solid var(--border);
+      object-fit: cover;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: #d8b4fe;
+    }
+
+    .app-title-wrap {
+      overflow: hidden;
+    }
+
+    .app-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-author {
+      font-size: 0.78rem;
+      color: #c4b5fd;
+      margin-top: 2px;
+    }
+
+    .app-pkg {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-family: monospace;
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-desc {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+      margin-bottom: 16px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .app-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 10px;
+    }
+
+    .meta-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      direction: ltr;
+    }
+
+    .loader {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 24px 18px;
+      }
+      .repo-bar {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .qr-panel {
+        max-width: 240px;
+        margin: 0 auto;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>مخزن اختصاصی F-Droid</h1>
-    <p class="desc">برای دریافت و به‌روزرسانی خودکار اپلیکیشن‌ها، QR Code زیر را در برنامه F-Droid اسکن کنید یا لینک مخزن را کپی نمایید.</p>
-    
-    <div class="qr-box"><div id="qrcode"></div></div>
-    
-    <div class="url-box" id="repoUrl">https://mwoef.github.io/fdroid-repo/repo</div>
-    
-    <div class="actions">
-      <a class="btn btn-primary" href="https://mwoef.github.io/fdroid-repo/repo?fingerprint=4204AA959D70DE3970AA6A0BD588958C7798AF269F99B7159F05419C0EBC7F63">افزودن مستقیم به F-Droid</a>
-      <button class="btn btn-outline" onclick="copyRepo()">کپی لینک مخزن</button>
+  <div class="wrapper">
+    <!-- Hero Header -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">مخزن رسمی و خودکار F-Droid</div>
+        <h1>مرجع اپلیکیشن‌های VPN و ابزارهای کاربردی</h1>
+        <p>
+          برای دریافت خودکار آپدیت‌ها در گوشی، مخزن را از طریق دکمه زیر یا اسکن QR Code به اپلیکیشن <strong>F-Droid</strong> یا <strong>Droid-ify</strong> اضافه کنید، یا فایل نصبی (APK) هر برنامه را مستقیماً دانلود نمایید.
+        </p>
+
+        <div class="repo-bar">
+          <code id="repoUrl">https://mwoef.github.io/fdroid-repo/repo</code>
+          <button class="btn btn-glass btn-sm" id="copyBtn" onclick="copyRepo()">کپی لینک</button>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://mwoef.github.io/fdroid-repo/repo?fingerprint=4204AA959D70DE3970AA6A0BD588958C7798AF269F99B7159F05419C0EBC7F63">
+            افزودن خودکار به F-Droid
+          </a>
+          <a class="btn btn-glass" href="https://f-droid.org" target="_blank" rel="noopener">
+            دانلود کلاینت F-Droid
+          </a>
+        </div>
+
+        <div class="fp-box">
+          اثر انگشت امنیتی (SHA-256):
+          <span>42 04 AA 95 9D 70 DE 39 70 AA 6A 0B D5 88 95 8C 77 98 AF 26 9F 99 B7 15 9F 05 41 9C 0E BC 7F 63</span>
+        </div>
+      </div>
+
+      <div class="qr-panel">
+        <div class="qr-frame"><div id="qrcode"></div></div>
+        <div class="qr-caption">اسکن با دوربین یا برنامه F-Droid</div>
+      </div>
+    </section>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="stats">
+        <span>لیست برنامه‌های موجود</span>
+        <span class="count-pill" id="appCount">...</span>
+      </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="جستجوی نام برنامه، سازنده یا توضیحات..." oninput="filterApps()" />
+      </div>
     </div>
 
-    <div class="fp">
-      اثر انگشت امنیتی (SHA-256 Fingerprint):
-      <code>42 04 AA 95 9D 70 DE 39 70 AA 6A 0B D5 88 95 8C 77 98 AF 26 9F 99 B7 15 9F 05 41 9C 0E BC 7F 63</code>
-    </div>
+    <!-- Apps Grid -->
+    <main class="apps-grid" id="appsGrid">
+      <div class="loader">در حال بارگذاری لیست اپلیکیشن‌ها از مخزن...</div>
+    </main>
   </div>
 
   <script>
-    const url = "https://mwoef.github.io/fdroid-repo/repo?fingerprint=4204AA959D70DE3970AA6A0BD588958C7798AF269F99B7159F05419C0EBC7F63";
-    new QRCode(document.getElementById("qrcode"), { text: url, width: 170, height: 170 });
+    const REPO_BASE = "https://mwoef.github.io/fdroid-repo/repo";
+    const FINGERPRINT = "4204AA959D70DE3970AA6A0BD588958C7798AF269F99B7159F05419C0EBC7F63";
+    const FULL_REPO_URI = `${REPO_BASE}?fingerprint=${FINGERPRINT}`;
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: FULL_REPO_URI,
+      width: 155,
+      height: 155,
+      colorDark: "#0f0c1d",
+      colorLight: "#ffffff"
+    });
 
     function copyRepo() {
-      navigator.clipboard.writeText("https://mwoef.github.io/fdroid-repo/repo");
-      const btn = document.querySelector(".btn-outline");
-      btn.innerText = "کپی شد!";
-      setTimeout(() => btn.innerText = "کپی لینک مخزن", 2000);
+      navigator.clipboard.writeText(REPO_BASE);
+      const btn = document.getElementById("copyBtn");
+      btn.innerText = "کپی شد ✓";
+      setTimeout(() => btn.innerText = "کپی لینک", 2000);
     }
+
+    function pickLocale(obj) {
+      if (!obj) return "";
+      if (typeof obj === "string") return obj;
+      return obj["fa-IR"] || obj["fa"] || obj["en-US"] || obj["en"] || Object.values(obj)[0] || "";
+    }
+
+    function formatSize(bytes) {
+      if (!bytes) return "";
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    let allApps = [];
+
+    async function loadRepoIndex() {
+      const grid = document.getElementById("appsGrid");
+      try {
+        const res = await fetch(`./repo/index-v2.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("خطا در دریافت فایل ایندکس");
+        const data = await res.json();
+        const packages = data.packages || {};
+
+        allApps = Object.entries(packages).map(([pkgId, pkgData]) => {
+          const meta = pkgData.metadata || {};
+          const versions = pkgData.versions || {};
+          const versionList = Object.values(versions);
+          // انتخاب جدیدترین نسخه بر اساس versionCode
+          versionList.sort((a, b) => (b.manifest?.versionCode || 0) - (a.manifest?.versionCode || 0));
+          const latest = versionList[0] || {};
+
+          const name = pickLocale(meta.name) || pkgId;
+          const summary = pickLocale(meta.summary) || pickLocale(meta.description) || "اپلیکیشن اندرویدی آماده نصب از مخزن";
+          const author = meta.authorName || "Open-Source Developer";
+          const iconObj = pickLocale(meta.icon);
+          const iconPath = iconObj && iconObj.name ? `./repo${iconObj.name}` : "";
+          const apkName = latest.file?.name ? `./repo${latest.file.name}` : "";
+          const versionName = latest.manifest?.versionName || "1.0";
+          const size = formatSize(latest.file?.size);
+
+          return { pkgId, name, summary, author, iconPath, apkName, versionName, size };
+        });
+
+        allApps.sort((a, b) => a.name.localeCompare(b.name));
+        document.getElementById("appCount").innerText = `${allApps.length} برنامه`;
+        renderApps(allApps);
+      } catch (err) {
+        grid.innerHTML = `<div class="loader">خطا در بارگذاری لیست برنامه‌ها. لطفاً صفحه را رفرش کنید.</div>`;
+      }
+    }
+
+    function renderApps(list) {
+      const grid = document.getElementById("appsGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="loader">هیچ برنامه‌ای با این عبارت پیدا نشد.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(app => {
+        const initial = app.name.charAt(0).toUpperCase();
+        const iconHtml = app.iconPath
+          ? `<img class="app-icon" src="${app.iconPath}" alt="${app.name}" onerror="this.outerHTML='<div class=\\'app-icon\\'>${initial}</div>'" />`
+          : `<div class="app-icon">${initial}</div>`;
+
+        const downloadBtn = app.apkName
+          ? `<a class="btn btn-primary btn-sm" href="${app.apkName}" download>دانلود APK</a>`
+          : "";
+
+        return `
+          <article class="app-card">
+            <div>
+              <div class="app-header">
+                ${iconHtml}
+                <div class="app-title-wrap">
+                  <div class="app-name" title="${app.name}">${app.name}</div>
+                  <div class="app-author">${app.author}</div>
+                  <div class="app-pkg">${app.pkgId}</div>
+                </div>
+              </div>
+              <p class="app-desc">${app.summary}</p>
+            </div>
+            <div class="app-footer">
+              <div class="meta-tags">
+                <span class="tag">v${app.versionName}</span>
+                ${app.size ? `<span class="tag">${app.size}</span>` : ""}
+              </div>
+              ${downloadBtn}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function filterApps() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      if (!q) {
+        renderApps(allApps);
+        return;
+      }
+      const filtered = allApps.filter(app =>
+        app.name.toLowerCase().includes(q) ||
+        app.pkgId.toLowerCase().includes(q) ||
+        app.author.toLowerCase().includes(q) ||
+        app.summary.toLowerCase().includes(q)
+      );
+      renderApps(filtered);
+    }
+
+    loadRepoIndex();
   </script>
 </body>
 </html>
