@@ -1,1 +1,24 @@
-{"/etc/issue.net":"Ubuntu 26.04.1 LTS","antiFeatures":{},"apksigner":"/usr/bin/apksigner","archivePolicy0":[],"commandLine":["/usr/bin/fdroid update","--create-metadata"],"disabled":[],"endTimestamp":1796804068851,"failedBuilds":{},"fdroiddata":{"commitId":"a20370461f210aefab77bd6b81d0a5b7efd32431","isDirty":false,"modifiedFiles":[],"untrackedFiles":["metadata/icon.png"]},"jarsigner":"/usr/lib/jvm/default-java/bin/jarsigner","keytool":"/usr/lib/jvm/default-java/bin/keytool","needsUpdate":["app.hiddify.com","ch.protonvpn.android","chat.delta","com.MahsaNet.MahsaNG","com.celzero.bravedns","com.github.metacubex.clash.meta","com.github.shadowsocks","com.junkfood.seal","com.patterniha.pattng","com.v2ray.ang","com.waletifi","com.whitedns.vpn","com.whitedns.whiteaesther","com.windscribe.vpn","dev.imranr.obtainium.fdroid","eu.faircode.netguard","io.nekohasekai.sfa","moe.nb4a","org.bepass.oblivion","org.getlantern.lantern","org.localsend.localsend_app","org.schabi.newpipe","org.torproject.android","pan.alexander.tordnscrypt"],"noPackages":["app.hiddify.com","ch.protonvpn.android","chat.delta","com.MahsaNet.MahsaNG","com.celzero.bravedns","com.github.metacubex.clash.meta","com.github.shadowsocks","com.junkfood.seal","com.patterniha.pattng","com.v2ray.ang","com.waletifi","com.whitedns.vpn","com.whitedns.whiteaesther","com.windscribe.vpn","dev.imranr.obtainium.fdroid","eu.faircode.netguard","io.nekohasekai.sfa","moe.nb4a","org.bepass.oblivion","org.getlantern.lantern","org.localsend.localsend_app","org.schabi.newpipe","org.torproject.android","pan.alexander.tordnscrypt"],"noUpdateCheck":["app.hiddify.com","ch.protonvpn.android","chat.delta","com.MahsaNet.MahsaNG","com.celzero.bravedns","com.github.metacubex.clash.meta","com.github.shadowsocks","com.junkfood.seal","com.patterniha.pattng","com.v2ray.ang","com.waletifi","com.whitedns.vpn","com.whitedns.whiteaesther","com.windscribe.vpn","dev.imranr.obtainium.fdroid","eu.faircode.netguard","io.nekohasekai.sfa","moe.nb4a","org.bepass.oblivion","org.getlantern.lantern","org.localsend.localsend_app","org.schabi.newpipe","org.torproject.android","pan.alexander.tordnscrypt"],"stages":{"delete_disabled_builds":1796804066838,"index.make repo":1796804066841,"prepare_apps repo":1796804066840,"process_apks":1796804066838,"read_added_date_from_all_apks":1796804066840,"remove_apks":1796804066840,"scan_repo_files":1796804066839},"startTimestamp":1796791466000,"subcommand":"update"}
+{
+  "/etc/issue.net": "Ubuntu 26.04.1 LTS",
+  "commandLine": [
+    "/usr/bin/fdroid update",
+    "--create-metadata"
+  ],
+  "fdroiddata": {
+    "commitId": "4c7820ba76565d147455797d5fd9e485f6bd4e3a",
+    "isDirty": false,
+    "modifiedFiles": [],
+    "untrackedFiles": []
+  },
+  "stages": {
+    "delete_disabled_builds": 1796804188288,
+    "index.make repo": 1796804188291,
+    "prepare_apps repo": 1796804188290,
+    "process_apks": 1796804188288,
+    "read_added_date_from_all_apks": 1796804188290,
+    "remove_apks": 1796804188290,
+    "scan_repo_files": 1796804188289
+  },
+  "startTimestamp": 1796791588000,
+  "subcommand": "update"
+}
